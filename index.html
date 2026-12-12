@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nomad Play LLC — Mobile Games from Mongolia</title>
+  <meta name="description" content="Nomad Play LLC («Номад Плэй» ХХК) is a Mongolian company that develops and publishes mobile games and digital content for iOS and Android.">
+  <style>
+    :root {
+      --bg: #0f1420;
+      --bg-2: #161d2e;
+      --card: #1c2438;
+      --text: #eef1f7;
+      --muted: #a9b2c7;
+      --accent: #f2b43c;
+      --accent-2: #3cc2f2;
+      --radius: 16px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 20, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; font-size: 1.2rem; color: var(--text); letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    .nav ul { display: flex; gap: 22px; list-style: none; }
+    .nav ul a { color: var(--muted); font-size: 0.95rem; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 96px 0 80px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(60,194,242,0.18), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(242,180,60,0.16), transparent 45%);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 18px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin-bottom: 30px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      background: var(--accent); color: #1a1300; font-weight: 700;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.25); margin-left: 10px; }
+
+    section { padding: 72px 0; }
+    section.alt { background: var(--bg-2); }
+    h2 { font-size: 1.8rem; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 720px; margin-bottom: 36px; }
+
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 26px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+    .icon { font-size: 1.6rem; margin-bottom: 12px; color: var(--accent); font-weight: 800; }
+
+    .game {
+      display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center;
+      background: var(--card); border-radius: var(--radius); padding: 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .game .thumb {
+      width: 160px; height: 160px; border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #10131c; font-size: 1.1rem; text-align: center; padding: 10px;
+    }
+    .badge {
+      display: inline-block; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px;
+      background: rgba(60,194,242,0.15); color: var(--accent-2); margin-bottom: 10px;
+    }
+
+    .info { width: 100%; border-collapse: collapse; }
+    .info th, .info td { text-align: left; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+    .info th { width: 260px; color: var(--muted); font-weight: 500; }
+
+    .contact-box {
+      background: var(--card); border-radius: var(--radius); padding: 32px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-box p { margin-bottom: 8px; }
+
+    footer { padding: 36px 0; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.9rem; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav ul { gap: 14px; }
+      .info th { width: 42%; }
+    }
+    @media (max-width: 560px) {
+      .nav ul li.hide-sm { display: none; }
+      .game { grid-template-columns: 1fr; }
+      .game .thumb { width: 120px; height: 120px; }
+      .btn.ghost { margin-left: 0; margin-top: 10px; }
+      .info th, .info td { display: block; width: 100%; padding: 6px 0; }
+      .info th { padding-top: 14px; border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Nomad<span>Play</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li class="hide-sm"><a href="#games">Games</a></li>
+        <li class="hide-sm"><a href="#company">Company</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Mobile games made in <em>Mongolia</em>, for players everywhere.</h1>
+      <p>Nomad Play LLC develops and publishes smartphone games and digital content for iOS and Android, from quick matches against the computer to online multiplayer play with friends.</p>
+      <a class="btn" href="#games">See our games</a>
+      <a class="btn ghost" href="#contact">Contact support</a>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="lead">We are an independent game studio and publisher based in Ulaanbaatar, Mongolia. We design, build and operate our own mobile titles.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">01</div>
+          <h3>Game development</h3>
+          <p>We create casual and strategy games for iOS and Android, with art, sound and gameplay made by our own team.</p>
+        </div>
+        <div class="card">
+          <div class="icon">02</div>
+          <h3>Single-player and online play</h3>
+          <p>Our games include matches against computer opponents and real-time online multiplayer modes.</p>
+        </div>
+        <div class="card">
+          <div class="icon">03</div>
+          <h3>Publishing and support</h3>
+          <p>We publish on the App Store and Google Play, and we answer player questions directly through our support team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <h2>Our games</h2>
+      <p class="lead">Our first title is in development. Store links will be added here when it is released.</p>
+      <div class="game">
+        <div class="thumb">[要入力: ゲーム名]</div>
+        <div>
+          <span class="badge">Coming soon · iOS &amp; Android</span>
+          <h3>[要入力: ゲーム名（英語）]</h3>
+          <p>[要入力: ゲームの説明を英語で1〜2文。例: ジャンル、遊び方、CPU対戦とオンライン対戦の有無]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" class="alt">
+    <div class="wrap">
+      <h2>Company information</h2>
+      <p class="lead">Official details of the legal entity that publishes our apps.</p>
+      <table class="info">
+        <tr><th>Legal name</th><td>Nomad Play LLC</td></tr>
+        <tr><th>Legal name (Mongolian)</th><td>«Номад Плэй» ХХК</td></tr>
+        <tr><th>Legal form</th><td>Limited Liability Company (LLC)</td></tr>
+        <tr><th>Registration number</th><td>7355153</td></tr>
+        <tr><th>Country of registration</th><td>Mongolia</td></tr>
+        <tr><th>Registered address</th><td>[Registered English Address]</td></tr>
+        <tr><th>Executive Director</th><td>Ch. Otgonbayar</td></tr>
+        <tr><th>Business</th><td>Development and publishing of mobile games and digital content for iOS and Android</td></tr>
+        <tr><th>Phone</th><td>[要入力: 会社の代表電話 +976 XXXXXXXX]</td></tr>
+        <tr><th>Email</th><td><a href="mailto:support@nomadplay.net">support@nomadplay.net</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact &amp; support</h2>
+      <p class="lead">Questions about a game, your account, a purchase or your data? Write to us and we will reply by email.</p>
+      <div class="contact-box">
+        <p><strong>Player support:</strong> <a href="mailto:support@nomadplay.net">support@nomadplay.net</a></p>
+        <p><strong>Privacy requests:</strong> <a href="mailto:support@nomadplay.net">support@nomadplay.net</a></p>
+        <p><strong>Address:</strong> Nomad Play LLC, [Registered English Address]</p>
+        <p><strong>Privacy Policy:</strong> <a href="privacy.html">Read our Privacy Policy</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>&copy; 2026 Nomad Play LLC («Номад Плэй» ХХК). Registration No. 7355153, Mongolia.</div>
+    <div><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:support@nomadplay.net">support@nomadplay.net</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
