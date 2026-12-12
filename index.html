@@ -31,7 +31,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font); color: var(--text); background: var(--white); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
+p, li, td, th, a { overflow-wrap: break-word; }
 a { color: var(--cyan-dark); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
@@ -42,7 +43,7 @@ h1, h2, h3 { color: var(--ink); font-weight: 700; letter-spacing: -0.01em; line-
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand img { height: 34px; width: auto; }
 .nav ul { display: flex; gap: 28px; list-style: none; }
-.nav ul a { color: rgba(255,255,255,0.82); font-size: 0.95rem; font-weight: 500; }
+.nav ul a { display: inline-block; padding: 10px 4px; color: rgba(255,255,255,0.82); font-size: 0.95rem; font-weight: 500; }
 .nav ul a:hover { color: var(--cyan); text-decoration: none; }
 
 /* Hero */
@@ -125,7 +126,7 @@ section { padding: 88px 0; }
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-mark { max-width: 220px; justify-self: start; grid-row: 1; }
+  .hero-mark { max-width: 200px; justify-self: start; grid-row: 1; }
   .grid-3, .contact-grid { grid-template-columns: 1fr; }
   .info th { width: 40%; }
 }
@@ -135,7 +136,8 @@ section { padding: 88px 0; }
   .nav ul { gap: 16px; }
   .nav ul li.hide-sm { display: none; }
   section { padding: 64px 0; }
-  .hero { padding: 64px 0 72px; }
+  .hero { padding: 48px 0 64px; }
+  .hero-mark { display: none; }
   .btn-ghost { margin-left: 0; margin-top: 12px; }
   .game { grid-template-columns: 1fr; }
   .game-icon { width: 120px; height: 120px; border-radius: 28px; padding: 22px; }
@@ -175,7 +177,7 @@ section { padding: 88px 0; }
         <a class="btn btn-primary" href="#games">See our games</a>
         <a class="btn btn-ghost" href="#contact">Contact support</a>
       </div>
-      <img class="hero-mark" src="assets/logo-mark.png" alt="" width="456" height="300">
+      <img class="hero-mark" src="assets/logo-mark.png" alt="" width="720" height="465">
     </div>
   </section>
 
